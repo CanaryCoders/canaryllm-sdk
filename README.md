@@ -161,6 +161,10 @@ await oa.chat.completions.create({
 | `defaultTag` | — | attached to requests for usage attribution |
 | `poll` | — | default poll timing for queued ops |
 
+## Agent skill
+
+`skills/canary-ai/` ships a Codex/Claude Code Agent Skill that drives the gateway (research, X search, chat, image generation, model discovery) from a single Bun script, no MCP server needed. See [docs.ai.canarycoders.es/agent-skill](https://docs.ai.canarycoders.es/agent-skill) for install/update/uninstall steps. It's a plain repo folder, not part of the published npm package.
+
 ## Keeping types in sync
 
 The gateway API is the source of truth. Regenerate types from its OpenAPI spec and diff them against the hand-written ones:

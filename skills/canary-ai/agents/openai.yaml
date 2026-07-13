@@ -1,0 +1,4 @@
+interface:
+  display_name: "CanaryAI"
+  short_description: "Use CanaryLLM for chat, search, and images"
+  default_prompt: "Use $canary-ai to run this request through CanaryLLM."
