@@ -11,7 +11,9 @@ export type ProviderType =
   | "elevenlabs"
   | "mlxaudio"
   | "vision"
-  | "gcvision";
+  | "gcvision"
+  | "zhipu"
+  | "moonshot";
 
 /** Providers that serve text chat / completion. */
 export type ChatProvider =
@@ -22,7 +24,9 @@ export type ChatProvider =
   | "xai"
   | "lmstudio"
   | "ollama"
-  | "perplexity";
+  | "perplexity"
+  | "zhipu"
+  | "moonshot";
 
 export type ModelCapability =
   | "chat"
@@ -48,7 +52,10 @@ export interface TokenUsage {
   inputTokens: number;
   outputTokens: number;
   totalTokens: number;
+  /** Cache-read tokens (subset of inputTokens), billed at the cached-input rate. */
   cachedTokens?: number;
+  /** Anthropic only: cache-write tokens (billed at 1.25x input). */
+  cacheCreationTokens?: number;
   reasoningTokens?: number;
 }
 

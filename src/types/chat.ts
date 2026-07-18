@@ -103,6 +103,15 @@ export interface CompleteParams {
   tools?: ToolDefinition[];
   toolChoice?: ToolChoice;
   thinkingMode?: ThinkingMode;
+  /**
+   * Anthropic only: opt into prompt caching. The gateway places cache_control
+   * breakpoints on the system prompt and the last message (5-minute TTL).
+   */
+  promptCaching?: boolean;
+  /** OpenAI only: stable cache-routing key (per conversation/workload) to raise automatic cache hits. */
+  promptCacheKey?: string;
+  /** OpenAI only: stable end-user identifier, also used for cache routing. */
+  safetyIdentifier?: string;
   webSearch?: WebSearchOptions;
   cache?: { enabled?: boolean; ttl?: number };
   tag?: string;
