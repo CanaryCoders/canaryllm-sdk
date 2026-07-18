@@ -4,7 +4,7 @@ TypeScript SDK for the [CanaryCoders AI](https://ai.canarycoders.es) gateway. Ru
 
 **Docs:** https://docs.ai.canarycoders.es
 
-One client covers chat, image/video/audio generation, embeddings, vision, conversational agents, realtime sessions, and usage data. The queue polling, SSE streaming, retries, and error typing are handled for you, so most calls are a single `await`.
+One client covers chat, image/video/audio generation, embeddings, vision, OCR/PII-redaction, conversational agents, realtime sessions, and usage data. The queue polling, SSE streaming, retries, and error typing are handled for you, so most calls are a single `await`.
 
 ## Install
 
@@ -75,6 +75,20 @@ const speech = await client.audio.speech({ provider: "elevenlabs", text: "Hello 
 const { text } = await client.audio.transcribe({ provider: "elevenlabs", audio, mimeType: "audio/mp3" });
 const song = await client.audio.music({ prompt: "calm lo-fi", durationMs: 20000 });
 const { detections } = await client.vision.detect({ image });
+```
+
+## OCR and PII redaction (local)
+
+Text recognition with bounding boxes and PII redaction, processed fully on CanaryLLM's own EU infrastructure (Apple Vision). Images and extracted text are never stored.
+
+```ts
+const { text, lines } = await client.ocr.recognize({ image, granularity: "word" });
+
+const { redactedImage, counts } = await client.ocr.redact({
+  image,
+  presets: ["email", "phone", "iban"],
+  style: "blur", // "box" is the safest for hard PII redaction
+});
 ```
 
 ## Embeddings

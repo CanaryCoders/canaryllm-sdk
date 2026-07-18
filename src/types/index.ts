@@ -5,3 +5,4 @@ export * from "./vision";
 export * from "./conversations";
 export * from "./realtime";
 export * from "./queue";
+export * from "./ocr";
