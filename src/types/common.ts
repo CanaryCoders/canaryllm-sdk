@@ -13,7 +13,9 @@ export type ProviderType =
   | "vision"
   | "gcvision"
   | "zhipu"
-  | "moonshot";
+  | "moonshot"
+  | "ocr"
+  | "ltx";
 
 /** Providers that serve text chat / completion. */
 export type ChatProvider =

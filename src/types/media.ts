@@ -33,15 +33,26 @@ export interface ImageGenerationResult {
 }
 
 export interface VideoGenerateParams {
-  provider: "gemini" | "vertex" | "xai";
+  /** gemini/vertex = Veo 3.1, xai = Grok Imagine, ltx = local LTX-2 (no provider cost). */
+  provider: "gemini" | "vertex" | "xai" | "ltx";
   prompt: string;
   model?: string;
+  /**
+   * gemini/vertex/xai: "16:9" or "9:16". ltx: any "W:H"; picks a 64-grid size
+   * (16:9 = 768x448, 9:16 = 448x768) unless `resolution` is set.
+   */
   aspectRatio?: string;
+  /**
+   * gemini/vertex: "720p" | "1080p". xai: "480p" | "720p". ltx: pixels "WxH"
+   * (e.g. "768x512"), each side snapped to a multiple of 64 (256..1536).
+   */
   resolution?: string;
   durationSeconds?: number;
   numberOfVideos?: number;
-  /** public URL of a seed image */
+  /** public URL (or data URI) of the start frame for image-to-video */
   imageUrl?: string;
+  /** Veo only: final frame, interpolates first to last. Rejected by ltx. */
+  lastFrameUrl?: string;
   /** id from `video.upload()` for image-to-video */
   fileId?: string;
   tag?: string;
