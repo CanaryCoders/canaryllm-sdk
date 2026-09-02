@@ -1,4 +1,4 @@
-import type { ChatProvider, Citation, TokenUsage } from "./common";
+import type { ChatProvider, Citation, TokenUsage, CostInfo } from "./common";
 
 export type MessageRole = "system" | "user" | "assistant" | "tool";
 
@@ -131,6 +131,8 @@ export interface CompletionResult {
   toolCalls?: ToolCall[];
   citations?: Citation[];
   metadata?: Record<string, unknown>;
+  /** Cost of this call (absent on older gateways). */
+  cost?: CostInfo;
 }
 
 /** Raw chunk shape emitted by the native `/queue/stream` endpoint. */
@@ -140,6 +142,8 @@ export interface StreamChunk {
   finishReason?: string;
   toolCallDeltas?: ToolCallDelta[];
   metadata?: Record<string, unknown>;
+  /** Final chunk only: cost of the call. */
+  cost?: CostInfo;
 }
 
 /** Normalized streaming event, identical across every wire protocol. */
@@ -156,5 +160,5 @@ export type ChatStreamEvent =
       raw?: unknown;
     }
   | { type: "usage"; usage: TokenUsage; raw?: unknown }
-  | { type: "done"; finishReason?: string; usage?: TokenUsage; raw?: unknown }
+  | { type: "done"; finishReason?: string; usage?: TokenUsage; cost?: CostInfo; raw?: unknown }
   | { type: "raw"; event?: string; data: unknown };

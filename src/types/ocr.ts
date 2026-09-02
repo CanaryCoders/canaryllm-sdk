@@ -1,3 +1,4 @@
+import type { CostInfo } from "./common";
 import type { BoundingBox } from "./vision";
 
 export type OcrRecognitionLevel = "fast" | "accurate";
@@ -45,6 +46,8 @@ export interface OcrResult {
   requestId: string;
   inferenceTimeMs: number;
   imageSize: { width: number; height: number };
+  /** Cost of this call (absent on older gateways). */
+  cost?: CostInfo;
 }
 
 export interface RedactParams {
@@ -94,6 +97,8 @@ export interface RedactResult {
   requestId: string;
   inferenceTimeMs: number;
   imageSize: { width: number; height: number };
+  /** Cost of this call (absent on older gateways). */
+  cost?: CostInfo;
 }
 
 export interface OcrLanguages {

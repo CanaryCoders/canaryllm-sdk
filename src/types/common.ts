@@ -108,3 +108,16 @@ export interface ApiEnvelope<T> {
   data: T;
   message?: string;
 }
+
+/**
+ * What a call cost you. Present on every task result (chat and media) and on
+ * the final chunk of a stream. Absent only on results from older gateways.
+ */
+export interface CostInfo {
+  /** Customer price in USD for this call; 0 when it ran on your own provider key (BYOK). */
+  customerPrice: number;
+  currency: "USD";
+  billing: "metered" | "byok";
+  /** True when served from the completion cache. */
+  cached?: boolean;
+}

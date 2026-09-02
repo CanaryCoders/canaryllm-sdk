@@ -1,5 +1,5 @@
 import type { ChatStreamEvent, StreamChunk } from "../types/chat";
-import type { TokenUsage } from "../types/common";
+import type { CostInfo, TokenUsage } from "../types/common";
 import { APIError, streamError } from "./errors";
 import { iterateSSE, type SSEFrame, type SSEOptions } from "./sse";
 
@@ -51,6 +51,7 @@ export async function* nativeQueueAdapter(
   const raw = (v: unknown) => (includeRaw ? v : undefined);
   let lastUsage: TokenUsage | undefined;
   let lastFinish: string | undefined;
+  let lastCost: CostInfo | undefined;
 
   for await (const frame of frames) {
     switch (frame.event) {
@@ -60,11 +61,12 @@ export async function* nativeQueueAdapter(
       case "error":
         throw streamError(tryParse(frame.data));
       case "done":
-        yield { type: "done", finishReason: lastFinish, usage: lastUsage };
+        yield { type: "done", finishReason: lastFinish, usage: lastUsage, cost: lastCost };
         return;
       case "chunk": {
         const chunk = tryParse(frame.data) as StreamChunk | undefined;
         if (!chunk) break;
+        if (chunk.cost) lastCost = chunk.cost;
         if (chunk.usage) {
           lastUsage = chunk.usage;
           yield { type: "usage", usage: chunk.usage, raw: raw(chunk) };
@@ -94,7 +96,7 @@ export async function* nativeQueueAdapter(
       }
     }
   }
-  yield { type: "done", finishReason: lastFinish, usage: lastUsage };
+  yield { type: "done", finishReason: lastFinish, usage: lastUsage, cost: lastCost };
 }
 
 export async function* openAIAdapter(

@@ -1,3 +1,4 @@
+import type { CostInfo } from "./common";
 export interface BoundingBox {
   x: number;
   y: number;
@@ -51,12 +52,16 @@ export interface ImageRecognitionResult {
   model: string;
   width?: number;
   height?: number;
+  /** Cost of this call (absent on older gateways). */
+  cost?: CostInfo;
 }
 export interface FaceDetectionResult {
   faces: Detection[];
   /** base64-encoded image with faces blurred (when `blur: true`) */
   blurredImage?: string;
   model: string;
+  /** Cost of this call (absent on older gateways). */
+  cost?: CostInfo;
 }
 export interface WebEntity {
   description?: string;
@@ -66,6 +71,8 @@ export interface WebDetectionResult {
   entities: WebEntity[];
   pages?: unknown[];
   matchingImages?: unknown[];
+  /** Cost of this call (absent on older gateways). */
+  cost?: CostInfo;
 }
 
 export interface AutoLabelParams {

@@ -1,3 +1,4 @@
+import type { CostInfo } from "./common";
 export interface ImageGenerateParams {
   provider: "openai" | "gemini" | "vertex" | "xai" | "ollama";
   prompt: string;
@@ -27,6 +28,8 @@ export interface ImageGenerationResult {
   images: GeneratedImage[];
   model: string;
   provider: string;
+  /** Cost of this call (absent on older gateways). */
+  cost?: CostInfo;
 }
 
 export interface VideoGenerateParams {
@@ -53,6 +56,8 @@ export interface VideoGenerationResult {
   videos: GeneratedVideo[];
   model: string;
   provider: string;
+  /** Cost of this call (absent on older gateways). */
+  cost?: CostInfo;
 }
 export interface VideoUploadResult {
   fileId: string;
@@ -97,6 +102,8 @@ export interface TTSResult {
   model: string;
   provider: string;
   characterCount?: number;
+  /** Cost of this call (absent on older gateways). */
+  cost?: CostInfo;
 }
 
 export interface TranscribeParams {
@@ -126,6 +133,8 @@ export interface STTResult {
   words?: TranscriptWord[];
   model: string;
   provider: string;
+  /** Cost of this call (absent on older gateways). */
+  cost?: CostInfo;
 }
 
 export interface SoundEffectParams {
@@ -142,6 +151,8 @@ export interface SoundEffectResult {
   mimeType: string;
   model: string;
   provider: string;
+  /** Cost of this call (absent on older gateways). */
+  cost?: CostInfo;
 }
 
 export interface MusicParams {
@@ -157,6 +168,8 @@ export interface MusicResult {
   mimeType: string;
   model: string;
   provider: string;
+  /** Cost of this call (absent on older gateways). */
+  cost?: CostInfo;
 }
 
 export interface DialogueInput {
@@ -179,6 +192,8 @@ export interface DialogueResult {
   mimeType: string;
   model: string;
   provider: string;
+  /** Cost of this call (absent on older gateways). */
+  cost?: CostInfo;
 }
 
 export interface EmbeddingParams {
@@ -203,4 +218,6 @@ export interface EmbeddingResult {
     inputTokens: number;
     totalTokens: number;
   };
+  /** Cost of this call (absent on older gateways). */
+  cost?: CostInfo;
 }
