@@ -118,6 +118,12 @@ export interface ApiEnvelope<T> {
 export interface CostInfo {
   /** Customer price in USD for this call; 0 when it ran on your own provider key (BYOK). */
   customerPrice: number;
+  /**
+   * What the call would cost at list rates. Equals `customerPrice` on metered
+   * calls; on BYOK calls it is the price you avoided by bringing your own key.
+   * Absent on gateways older than 2026-09.
+   */
+  listPrice?: number;
   currency: "USD";
   billing: "metered" | "byok";
   /** True when served from the completion cache. */
