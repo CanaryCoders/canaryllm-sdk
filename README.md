@@ -105,6 +105,28 @@ const { embeddings, dimensions } = await client.embeddings.create({
 
 OpenAI embedding clients work too: point them at `<baseURL>/v1` and use `lmstudio/<model>`.
 
+## Typed decisions (local)
+
+Ask typed questions about a text or JSON state and get probabilities back: `choice` (pick a label), `score` (ordered levels) and `noul` (probability a statement is true). Runs Laya on our own hardware in the EU. The call is synchronous, no queue, and usually takes tens of milliseconds.
+
+```ts
+const { answers, usage, cost } = await client.decisions.decide({
+  state: email.body,
+  questions: {
+    department: {
+      type: "choice",
+      instructions: "Which department should handle this email?",
+      criteria: ["billing", "technical", "sales"],
+    },
+    refund: { type: "noul", instructions: "Does the customer ask for money back?" },
+  },
+});
+
+answers.department.choice; // typed by your question ids
+```
+
+`model` defaults to `laya-multilingual`; `laya-english` is for English text only. Billing is per input token and the state counts once per question. TypeSafe Jev clients can use `POST <baseURL>/v1/systemone` as is.
+
 ## Errors
 
 Every failure is a subclass of `APIError`: `AuthenticationError`, `PermissionError`, `RateLimitError`, `BadRequestError`, `NotFoundError`, `InternalServerError`, and `APIConnectionError` / `APIConnectionTimeoutError`. Branch on `.code` or `.status`, not `.message`, since the gateway sanitizes messages in production.

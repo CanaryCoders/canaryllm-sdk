@@ -15,7 +15,8 @@ export type ProviderType =
   | "zhipu"
   | "moonshot"
   | "ocr"
-  | "ltx";
+  | "ltx"
+  | "laya";
 
 /** Providers that serve text chat / completion. */
 export type ChatProvider =
@@ -48,6 +49,7 @@ export type ModelCapability =
   | "realtime-translate"
   | "realtime-transcribe"
   | "embeddings"
+  | "typed-decision"
   | "reasoning";
 
 export interface TokenUsage {

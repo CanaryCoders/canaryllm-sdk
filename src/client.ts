@@ -17,6 +17,7 @@ import { UsageResource } from "./resources/usage";
 import { VideoResource } from "./resources/video";
 import { VisionResource } from "./resources/vision";
 import { OcrResource } from "./resources/ocr";
+import { DecisionsResource } from "./resources/decisions";
 import type { PollOptions } from "./types/queue";
 
 export interface CanaryCodersAIOptions {
@@ -55,6 +56,7 @@ export class CanaryCodersAI {
   readonly embeddings: EmbeddingsResource;
   readonly vision: VisionResource;
   readonly ocr: OcrResource;
+  readonly decisions: DecisionsResource;
   readonly conversations: ConversationsResource;
   readonly agents: AgentsResource;
   readonly realtime: RealtimeResource;
@@ -97,6 +99,7 @@ export class CanaryCodersAI {
     this.embeddings = new EmbeddingsResource(this.transport, poll);
     this.vision = new VisionResource(this.transport, poll);
     this.ocr = new OcrResource(this.transport, poll);
+    this.decisions = new DecisionsResource(this.transport, poll);
     this.conversations = new ConversationsResource(this.transport, poll);
     this.agents = new AgentsResource(this.transport, poll);
     this.realtime = new RealtimeResource(this.transport, poll);
