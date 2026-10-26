@@ -24,10 +24,17 @@ export interface GeneratedImage {
   mimeType?: string;
   revisedPrompt?: string;
 }
+/** Token usage reported by token-billed image models (OpenAI GPT image). */
+export interface ImageTokenUsage {
+  inputTextTokens: number;
+  inputImageTokens: number;
+  outputTokens: number;
+}
 export interface ImageGenerationResult {
   images: GeneratedImage[];
   model: string;
   provider: string;
+  usage?: ImageTokenUsage;
   /** Cost of this call (absent on older gateways). */
   cost?: CostInfo;
 }
