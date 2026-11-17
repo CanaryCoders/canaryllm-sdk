@@ -8,7 +8,7 @@ const client = new CanaryCodersAI();
 // 1. A completion (submit + poll handled for you)
 const res = await client.chat.complete({
   provider: "openai",
-  model: "gpt-4o-mini",
+  model: "gpt-6-luna",
   messages: [{ role: "user", content: "Give me one fact about canaries." }],
 });
 console.log(res.content);
@@ -18,7 +18,7 @@ console.log("tokens:", res.usage.totalTokens);
 process.stdout.write("\nstreaming: ");
 for await (const event of client.chat.stream({
   provider: "anthropic",
-  model: "claude-sonnet-4-5",
+  model: "claude-sonnet-5-5",
   messages: [{ role: "user", content: "Count to five." }],
 })) {
   if (event.type === "text") process.stdout.write(event.delta);

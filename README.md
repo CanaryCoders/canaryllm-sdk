@@ -22,7 +22,7 @@ const client = new CanaryCodersAI({ apiKey: process.env.CANARY_AI_API_KEY });
 
 const res = await client.chat.complete({
   provider: "openai",
-  model: "gpt-4o-mini",
+  model: "gpt-6-luna",
   messages: [{ role: "user", content: "Hello" }],
 });
 
@@ -47,7 +47,7 @@ Cancelling the await also cancels the job on the server:
 
 ```ts
 const ctrl = new AbortController();
-const pending = client.video.generate({ provider: "gemini", prompt }, { signal: ctrl.signal });
+const pending = client.video.generate({ provider: "xai", prompt }, { signal: ctrl.signal });
 ctrl.abort();                 // stops polling and fires queue/cancel
 ```
 
@@ -58,7 +58,7 @@ Poll timing is tunable per call (`initialIntervalMs`, `maxIntervalMs`, `maxWaitM
 ```ts
 for await (const event of client.chat.stream({
   provider: "anthropic",
-  model: "claude-sonnet-4-5",
+  model: "claude-sonnet-5-5",
   messages: [{ role: "user", content: "Write a haiku" }],
 })) {
   if (event.type === "text") process.stdout.write(event.delta);
@@ -178,7 +178,7 @@ import OpenAI from "openai";
 
 const oa = new OpenAI(client.compat.openai());
 await oa.chat.completions.create({
-  model: "openai/gpt-4o-mini",   // provider/modelId
+  model: "openai/gpt-6-luna",     // provider/modelId
   messages,
   stream: true,
 });
