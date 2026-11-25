@@ -125,7 +125,8 @@ export interface TTSResult {
 }
 
 export interface TranscribeParams {
-  provider: "elevenlabs" | "mlxaudio";
+  /** speechmatics runs on its EU1 endpoint; its `enhanced-medical` default needs a `language`. */
+  provider: "elevenlabs" | "mlxaudio" | "speechmatics";
   /** base64-encoded audio bytes or a public URL */
   audio: string;
   mimeType: string;
@@ -135,6 +136,10 @@ export interface TranscribeParams {
   numSpeakers?: number;
   timestampsGranularity?: "word" | "character";
   tagAudioEvents?: boolean;
+  /** Free text that primes the model. Only providers with a prompt field use it. */
+  prompt?: string;
+  /** Words or short phrases to recognise, most important first. */
+  keyterms?: string[];
   tag?: string;
   service?: string;
 }
@@ -142,8 +147,22 @@ export interface TranscriptWord {
   text: string;
   start?: number;
   end?: number;
+  /** e.g. `speaker_0`; set when `diarize` is on. */
+  speakerId?: string;
+  /** @deprecated The gateway sends `speakerId`; this field was never set. */
   speaker?: string;
   type?: string;
+  /** Natural log of the word's probability (0 = certain). ElevenLabs only. */
+  logprob?: number;
+}
+/** What the gateway sent to the provider for `prompt`/`keyterms`, not whether the model used it. */
+export interface STTBiasingInfo {
+  sentAs: "keyterms" | "prompt" | "none";
+  promptSent: boolean;
+  keytermsSent: number;
+  keytermsDropped: number;
+  /** The provider refused the keyterms and the audio was transcribed without them. */
+  keytermsRejected?: boolean;
 }
 export interface STTResult {
   text: string;
@@ -151,6 +170,10 @@ export interface STTResult {
   words?: TranscriptWord[];
   model: string;
   provider: string;
+  requestId?: string;
+  durationSeconds?: number;
+  /** Only set when the request carried a prompt or keyterms. */
+  biasing?: STTBiasingInfo;
   /** Cost of this call (absent on older gateways). */
   cost?: CostInfo;
 }

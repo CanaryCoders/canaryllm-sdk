@@ -73,6 +73,8 @@ Events are normalized regardless of the underlying provider: `start`, `text`, `t
 const img = await client.images.generate({ provider: "openai", prompt: "a yellow canary" });
 const speech = await client.audio.speech({ provider: "elevenlabs", text: "Hello there" });
 const { text } = await client.audio.transcribe({ provider: "elevenlabs", audio, mimeType: "audio/mp3" });
+// EU-only, medical vocabulary, speakers as words[].speakerId
+const stt = await client.audio.transcribe({ provider: "speechmatics", audio, mimeType: "audio/webm", language: "nl", diarize: true, keyterms: ["apixaban"] });
 const song = await client.audio.music({ prompt: "calm lo-fi", durationMs: 20000 });
 const { detections } = await client.vision.detect({ image });
 ```
