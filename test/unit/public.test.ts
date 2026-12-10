@@ -13,7 +13,6 @@ describe("public.register", () => {
     const data = {
       apiKey: "clk_live_new",
       keyInfo: {
-        id: 42,
         keyPrefix: "clk_live",
         clientName: "My App",
         permissions: { read: true, write: true },

@@ -10,7 +10,6 @@ export interface RegisteredKey {
   /** Plaintext key. The gateway returns it only in this response. */
   apiKey: string;
   keyInfo: {
-    id: number;
     keyPrefix: string;
     clientName: string;
     permissions: { read: boolean; write: boolean };
