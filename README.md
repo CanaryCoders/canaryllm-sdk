@@ -31,6 +31,15 @@ console.log(res.content, res.usage.totalTokens);
 
 `apiKey` defaults to `CANARY_AI_API_KEY` (legacy `CANARYLLM_API_KEY` still works) and `baseURL` to the hosted gateway, so `new CanaryCodersAI()` with the env var set is enough.
 
+No key yet? With an invite code, create one (it is returned once):
+
+```ts
+const { apiKey } = await new CanaryCodersAI().public.register({
+  inviteCode: "your-invite-code",
+  name: "My App",
+});
+```
+
 ## How the queue works
 
 The gateway runs most work through a queue: a request returns a `queueId`, and you poll for the result. The SDK does that for you. `chat.complete`, `images.generate`, `audio.speech`, and the rest submit the job and poll until it finishes, then resolve the typed result.

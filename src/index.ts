@@ -43,6 +43,7 @@ export { anthropicTarget, openaiTarget, type CompatTarget } from "./compat";
 // Resource option/result types
 export type { ChatStreamOptions } from "./resources/chat";
 export type { KeyInfo, KeyValidation } from "./resources/keys";
+export type { RegisterParams, RegisteredKey } from "./resources/public";
 export type { PortalPeriod } from "./resources/portal";
 export type { UsageSummary } from "./resources/usage";
 export type { VideoUploadOptions } from "./resources/video";
